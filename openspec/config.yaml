@@ -1,0 +1,59 @@
+schema: spec-driven
+
+context: |
+  Language: Chinese (zh-CN)
+  All artifacts must be written in Chinese (zh-CN).
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  项目：GlowKid 外贸 B2B CRM 客户管理系统。当前尚未开始写业务代码。
+  现有资料（规划时必须先阅读，不得凭空编造需求）：
+  - 外贸B2BCRM客户管理系统开发设计文档.docx
+  - schema.sql（数据库建表脚本）
+  - index.html（系统原型图）
+  - CRM产品文档澄清.zip
+
+  技术栈（以设计文档为准，未确认前不要擅自更换）：
+  - 后端：Java 17、Spring Boot 3.2、MyBatis-Plus、Spring Security + JWT + RBAC
+  - 前端：Vue 3、Vite、TypeScript、Element Plus、ECharts
+  - 数据：MySQL 8、Redis 7
+  - 其他：XXL-JOB、RabbitMQ、MinIO、大模型 API
+
+  业务范围：客户、跟进、报价/PI、订单、收款、单证；以及多渠道线索、客户画像、自动化触达。
+  角色：业务员、业务主管、管理员。数据权限：业务员仅本人，主管看团队，管理员看全部。
+
+  合规硬约束：
+  - WhatsApp / Facebook 禁止爬虫、模拟点击、RPA 群发
+  - 前期个人号模式：邮件可自动发送；社媒只生成草稿，由业务员人工发送
+  - 邮件须遵守 CAN-SPAM / GDPR，开发信必须提供退订入口
+
+  开发约定：
+  - 先写规格、再写代码。没有经过确认的 proposal/specs/design/tasks，不得直接实现功能
+  - 每次只做一个小变更，变更名使用英文短横线，例如 add-customer-list
+  - 实现必须对照原型图、建表脚本和设计文档，冲突时先停下来问用户
+  - 面向用户说明时使用通俗中文
+
+skillsScope: project
+
+rules:
+  proposal:
+    - 写明本次要做什么、为什么做、明确不做什么
+    - 引用本次会用到的现有资料（设计文档、SQL、原型图）
+  specs:
+    - 每条需求都要有可验证的场景（WHEN/THEN）
+    - 涉及权限时写清业务员、主管、管理员分别能看到什么
+    - 涉及 WhatsApp/Facebook 时写清是人工发送还是官方 API
+  design:
+    - 说明如何对齐现有表结构和原型页面
+    - 写清前后端接口和数据权限处理方式
+  tasks:
+    - 任务拆成可勾选的小步骤，完成一项勾一项
+    - 涉及页面时包含对照原型图的检查步骤
+
+operations:
+  apply:
+    guidance:
+      - 严格按 tasks.md 逐项实现，不要擅自扩大范围
+      - 改完后对照 specs 自检，再勾选任务
+  archive:
+    guidance:
+      - 归档前确认 tasks.md 全部勾选，且实现与 specs 一致

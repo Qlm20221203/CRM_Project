@@ -1,0 +1,46 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: glowkid-crm
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/glowkid_crm?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: assign_id
+
+crm:
+  jwt-secret: glowkid-crm-local-dev-secret-key-32bytes!!
+  jwt-expire-hours: 24
+  file-dir: ../data/files
+  mail-mode: MOCK
+  ai-mode: MOCK
+  channel-mode: MOCK
+  facebook:
+    access-token:
+    page-id:
+    webhook-secret:
+  whatsapp:
+    access-token:
+    phone-number-id:
+    webhook-secret:
+  smtp:
+    host:
+    port: 587
+    username:
+    password:
